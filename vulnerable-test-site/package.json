@@ -1,0 +1,13 @@
+{
+  "name": "spiderwall-vulnerable-test-site",
+  "version": "1.0.0",
+  "description": "Intentionally vulnerable application for Spiderwall WAF testing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "sqlite3": "^5.1.7"
+  }
+}

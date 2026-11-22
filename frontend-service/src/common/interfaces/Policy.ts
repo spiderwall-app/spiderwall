@@ -1,0 +1,21 @@
+export type DomainPolicy = {
+  id: number;
+  domain: number;
+  sql_protection: boolean;
+  xss_protection: boolean;
+  ai_protection: boolean;
+  rate_limit_enabled: boolean;
+  request_per_minute: number;
+  challange_threshold: number;
+  block_threshold: number;
+  csrf_protection: boolean;
+  file_upload_protection: boolean;
+  bad_bot_protection: boolean;
+  under_attack_mode: boolean;
+  geo_blocking: boolean;
+  country_whitelist: string[];
+  country_blacklist: string[];
+  allowed_methods: string[];
+  max_body_size: number;
+  max_url_length: number;
+};

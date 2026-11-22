@@ -1,0 +1,394 @@
+[
+  {
+    "input": {
+      "method": "GET"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.7973255515098572,
+      "model_version": 1
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "name=hello&category=books",
+      "user_agent": "Mozilla/5.0",
+      "accept": "text/html"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.7973255515098572,
+      "model_version": 1
+    }
+  },
+  {
+    "input": {
+      "method": "POST",
+      "content": "message=Hello%20world",
+      "content_type": "application/x-www-form-urlencoded"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.7973255515098572,
+      "model_version": 1
+    }
+  },
+  {
+    "input": {
+      "method": "POST",
+      "content": "{\"title\":\"Quarterly updates\",\"total\":12}",
+      "content_type": "application/json",
+      "cookie": "theme=dark"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.7973255515098572,
+      "model_version": 1
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "q=%C3%A9cole%20%26%20caf%C3%A9",
+      "user_agent": "Example Client"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.7973255515098572,
+      "model_version": 1
+    }
+  },
+  {
+    "input": {
+      "method": "PATCH",
+      "content": "note=example/* comment */%20text%ZZ",
+      "content_type": "text/plain"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.7973255515098572,
+      "model_version": 1
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&",
+      "accept": "application/json"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.7973255515098572,
+      "model_version": 1
+    }
+  },
+  {
+    "input": {
+      "method": "GET"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8334871530532837,
+      "model_version": 2
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "name=hello&category=books",
+      "user_agent": "Mozilla/5.0",
+      "accept": "text/html"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8334871530532837,
+      "model_version": 2
+    }
+  },
+  {
+    "input": {
+      "method": "POST",
+      "content": "message=Hello%20world",
+      "content_type": "application/x-www-form-urlencoded"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8334871530532837,
+      "model_version": 2
+    }
+  },
+  {
+    "input": {
+      "method": "POST",
+      "content": "{\"title\":\"Quarterly updates\",\"total\":12}",
+      "content_type": "application/json",
+      "cookie": "theme=dark"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8334871530532837,
+      "model_version": 2
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "q=%C3%A9cole%20%26%20caf%C3%A9",
+      "user_agent": "Example Client"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8334871530532837,
+      "model_version": 2
+    }
+  },
+  {
+    "input": {
+      "method": "PATCH",
+      "content": "note=example/* comment */%20text%ZZ",
+      "content_type": "text/plain"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8334871530532837,
+      "model_version": 2
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&",
+      "accept": "application/json"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8334871530532837,
+      "model_version": 2
+    }
+  },
+  {
+    "input": {
+      "method": "GET"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8591971397399902,
+      "model_version": 3
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "name=hello&category=books",
+      "user_agent": "Mozilla/5.0",
+      "accept": "text/html"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8591971397399902,
+      "model_version": 3
+    }
+  },
+  {
+    "input": {
+      "method": "POST",
+      "content": "message=Hello%20world",
+      "content_type": "application/x-www-form-urlencoded"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8591971397399902,
+      "model_version": 3
+    }
+  },
+  {
+    "input": {
+      "method": "POST",
+      "content": "{\"title\":\"Quarterly updates\",\"total\":12}",
+      "content_type": "application/json",
+      "cookie": "theme=dark"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8591971397399902,
+      "model_version": 3
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "q=%C3%A9cole%20%26%20caf%C3%A9",
+      "user_agent": "Example Client"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8591971397399902,
+      "model_version": 3
+    }
+  },
+  {
+    "input": {
+      "method": "PATCH",
+      "content": "note=example/* comment */%20text%ZZ",
+      "content_type": "text/plain"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8591971397399902,
+      "model_version": 3
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&",
+      "accept": "application/json"
+    },
+    "output": {
+      "success": true,
+      "prediction": "CAPTCHA",
+      "is_attack": true,
+      "confidence": 0.8591971397399902,
+      "model_version": 3
+    }
+  },
+  {
+    "input": {
+      "method": "GET"
+    },
+    "output": {
+      "success": true,
+      "prediction": "1",
+      "is_attack": true,
+      "confidence": 0.9937066435813904,
+      "model_version": 4
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "name=hello&category=books",
+      "user_agent": "Mozilla/5.0",
+      "accept": "text/html"
+    },
+    "output": {
+      "success": true,
+      "prediction": "1",
+      "is_attack": true,
+      "confidence": 0.995293915271759,
+      "model_version": 4
+    }
+  },
+  {
+    "input": {
+      "method": "POST",
+      "content": "message=Hello%20world",
+      "content_type": "application/x-www-form-urlencoded"
+    },
+    "output": {
+      "success": true,
+      "prediction": "1",
+      "is_attack": true,
+      "confidence": 0.979248046875,
+      "model_version": 4
+    }
+  },
+  {
+    "input": {
+      "method": "POST",
+      "content": "{\"title\":\"Quarterly updates\",\"total\":12}",
+      "content_type": "application/json",
+      "cookie": "theme=dark"
+    },
+    "output": {
+      "success": true,
+      "prediction": "1",
+      "is_attack": true,
+      "confidence": 0.9996531009674072,
+      "model_version": 4
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "q=%C3%A9cole%20%26%20caf%C3%A9",
+      "user_agent": "Example Client"
+    },
+    "output": {
+      "success": true,
+      "prediction": "1",
+      "is_attack": true,
+      "confidence": 0.9964984655380249,
+      "model_version": 4
+    }
+  },
+  {
+    "input": {
+      "method": "PATCH",
+      "content": "note=example/* comment */%20text%ZZ",
+      "content_type": "text/plain"
+    },
+    "output": {
+      "success": true,
+      "prediction": "1",
+      "is_attack": true,
+      "confidence": 0.9960001111030579,
+      "model_version": 4
+    }
+  },
+  {
+    "input": {
+      "method": "GET",
+      "content": "q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&q=books&",
+      "accept": "application/json"
+    },
+    "output": {
+      "success": true,
+      "prediction": "1",
+      "is_attack": true,
+      "confidence": 0.9712668061256409,
+      "model_version": 4
+    }
+  }
+]

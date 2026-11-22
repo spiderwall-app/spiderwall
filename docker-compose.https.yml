@@ -1,0 +1,16 @@
+services:
+  proxy:
+    ports:
+      - "443:9443"
+    environment:
+      HTTPS_PORT: "9443"
+      TLS_CERT_FILE: /run/spiderwall-tls/fullchain.pem
+      TLS_KEY_FILE: /run/spiderwall-tls/privkey.pem
+      FRONTEND_URL: "${FRONTEND_URL:-https://${DASHBOARD_HOST:-spiderwall.test}}"
+    volumes:
+      - type: bind
+        source: ${SPIDERWALL_TLS_DIR:-./keys}
+        target: /run/spiderwall-tls
+        read_only: true
+        bind:
+          create_host_path: false

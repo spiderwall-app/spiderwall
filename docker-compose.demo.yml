@@ -1,0 +1,9 @@
+services:
+  proxy:
+    ports: !override
+      - "${SPIDERWALL_DEMO_PORT:-80}:9000"
+    environment:
+      API_PORT: ""
+      DEMO_LOOPBACK_DOMAIN: "${DEMO_LOOPBACK_DOMAIN:-app.test}"
+  vulnerable-site:
+    ports: !reset []

@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  cat <<'EOF'
+Usage: ./spiderwallctl [--mode demo|production|acme|https] COMMAND
+
+  check              Validate Compose configuration without printing secrets
+  pull               Download the PostgreSQL, Redis, and ClamAV images
+  build              Build the proxy and any demo fixture with Docker cache
+  up                 Start services from existing images
+  deploy             Build and replace only the proxy in an existing stack
+  status            Show service and health status
+  logs [OPTIONS]     Show the latest proxy logs, or use --follow
+  ready             Check readiness inside the proxy container
+  metrics           Print Prometheus metrics from inside the proxy container
+
+The default mode is demo. Use the same mode for the lifetime of a deployment.
+EOF
+}
+
+mode=demo
+if [[ ${1:-} == --mode ]]; then
+  if [[ $# -lt 2 ]]; then
+    usage >&2
+    exit 2
+  fi
+  mode=$2
+  shift 2
+fi
+
+command=${1:-help}
+if [[ $command == help || $command == --help || $command == -h ]]; then
+  usage
+  exit 0
+fi
+shift
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+files=(-f docker-compose.yml)
+case "$mode" in
+  demo) files+=(-f docker-compose.demo.yml) ;;
+  production) files+=(-f docker-compose.production.yml) ;;
+  acme|https) files+=(-f docker-compose.production.yml "-f" "docker-compose.$mode.yml") ;;
+  *)
+    printf 'Unknown deployment mode: %s\n' "$mode" >&2
+    exit 2
+    ;;
+esac
+compose=(docker compose "${files[@]}")
+build_services=(proxy)
+if [[ $mode == demo ]]; then
+  build_services+=(vulnerable-site)
+fi
+
+if [[ $command != logs && $# -gt 0 ]]; then
+  usage >&2
+  exit 2
+fi
+
+monitor() {
+  "${compose[@]}" exec -T proxy sh -c '
+    addr=${MONITOR_ADDR:-127.0.0.1:9100}
+    case "$addr" in :*|0.0.0.0:*) addr="127.0.0.1:${addr##*:}" ;; esac
+    exec curl -fsS --max-time 10 "http://$addr/$1"
+  ' sh "$1"
+}
+
+case "$command" in
+  check) "${compose[@]}" config --quiet ;;
+  pull) "${compose[@]}" pull postgres redis clamav ;;
+  build) "${compose[@]}" --progress=plain build "${build_services[@]}" ;;
+  up) "${compose[@]}" up -d --no-build --pull never ;;
+  deploy) "${compose[@]}" --progress=plain up -d --build --no-deps proxy ;;
+  status) "${compose[@]}" ps --all ;;
+  logs) "${compose[@]}" logs --tail=100 "$@" proxy ;;
+  ready) monitor readyz ;;
+  metrics) monitor metrics ;;
+  *)
+    printf 'Unknown command: %s\n' "$command" >&2
+    usage >&2
+    exit 2
+    ;;
+esac

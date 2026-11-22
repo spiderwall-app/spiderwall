@@ -1,0 +1,38 @@
+import type { Domain } from "@/common/interfaces/domain";
+import { endpoint } from "@/common/utils/helpers";
+import { request } from "@/common/utils/request";
+import toast from "react-hot-toast";
+import { useQuery } from "react-query";
+
+export default function useDomain(domainId: string) {
+  const { data, isLoading, error } = useQuery<Domain, Error>(
+    ["domain", domainId],
+    async () => {
+      try {
+        const res = await request(
+          "GET",
+          endpoint(`api/v1/domains/${domainId}`),
+          null,
+          {
+            withCredentials: true,
+            withXSRFToken: true,
+          },
+        );
+
+        if (res.data.success) {
+          return res.data?.data;
+        } else {
+          throw new Error(res.data?.message);
+        }
+      } catch (e: any) {
+        toast.error(e.message);
+        throw e;
+      }
+    },
+    {
+      enabled: !!domainId,
+    },
+  );
+
+  return { domain: data, isLoading, error };
+}

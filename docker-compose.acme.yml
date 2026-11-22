@@ -1,0 +1,16 @@
+services:
+  proxy:
+    ports:
+      - "443:9443"
+    environment:
+      HTTPS_PORT: "9443"
+      ACME_HOSTS: "${ACME_HOSTS:?Set ACME_HOSTS for the ACME override}"
+      ACME_ACCEPT_TOS: "${ACME_ACCEPT_TOS:?Set ACME_ACCEPT_TOS after reviewing the CA terms}"
+      ACME_EMAIL: "${ACME_EMAIL:-}"
+      ACME_CACHE_DIR: /srv/acme
+      FRONTEND_URL: "${FRONTEND_URL:-https://${DASHBOARD_HOST:-spiderwall.test}}"
+    volumes:
+      - acme_certificates:/srv/acme
+
+volumes:
+  acme_certificates:

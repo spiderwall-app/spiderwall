@@ -1,0 +1,27 @@
+services:
+  proxy:
+    ports: !override
+      - "80:9000"
+    environment:
+      API_PORT: ""
+      DASHBOARD_HOST: "${DASHBOARD_HOST:?Set the public dashboard hostname}"
+      FRONTEND_URL: "${FRONTEND_URL:?Set the public HTTPS dashboard URL}"
+      DB_PASSWORD: "${SPIDERWALL_DB_PASSWORD:?Set a unique PostgreSQL password}"
+      REDIS_PASSWORD: "${SPIDERWALL_REDIS_PASSWORD:?Set a unique Redis password}"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:$${MONITOR_ADDR##*:}/readyz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: "${SPIDERWALL_DB_PASSWORD:?Set a unique PostgreSQL password}"
+
+  redis:
+    environment:
+      REDIS_PASSWORD: "${SPIDERWALL_REDIS_PASSWORD:?Set a unique Redis password}"
+    command: ["sh", "-c", "exec redis-server --requirepass \"$$REDIS_PASSWORD\""]
+
+  vulnerable-site:
+    profiles: ["demo"]

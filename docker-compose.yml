@@ -1,0 +1,119 @@
+services:
+  proxy:
+    build:
+      context: .
+      dockerfile: go-app/Dockerfile
+      args:
+        GEOIP_DATABASE_MONTH: "${GEOIP_DATABASE_MONTH:-2026-11}"
+    ports:
+      - "80:9000"
+      - "8000:8000"
+    environment:
+      JWT_SECRET_KEY: "${JWT_SECRET_KEY:-${DJANGO_SECRET_KEY:?Set JWT_SECRET_KEY in spiderwall/.env}}"
+      PORT: 9000
+      DASHBOARD_HOST: "${DASHBOARD_HOST:-spiderwall.test}"
+      PRIVATE_ORIGIN_HOSTS: "${PRIVATE_ORIGIN_HOSTS:-}"
+      TRUSTED_PROXY_HOST: "${TRUSTED_PROXY_HOST:-}"
+      GEOIP_COUNTRY_MMDB: /usr/share/spiderwall/country.mmdb
+      CLAMD_ADDRESS: clamav:3310
+      GEOIP_COUNTRY_CSV: "${GEOIP_COUNTRY_CSV:-}"
+      DASHBOARD_DIR: /srv/dashboard
+      API_PORT: 8000
+      WAF_LOG_RETENTION_DAYS: "${WAF_LOG_RETENTION_DAYS:-0}"
+      WAF_LOG_PATHS: "${WAF_LOG_PATHS:-true}"
+      MONITOR_ADDR: "${MONITOR_ADDR:-127.0.0.1:9100}"
+      WAF_MAX_IN_FLIGHT: "${WAF_MAX_IN_FLIGHT:-256}"
+      WAF_MAX_CONCURRENT_REQUESTS: "${WAF_MAX_CONCURRENT_REQUESTS:-32}"
+      HTTPS_REDIRECT_HOSTS: "${HTTPS_REDIRECT_HOSTS:-}"
+      WAF_SITE_RESPONSE_FILE: "${WAF_SITE_RESPONSE_FILE:-}"
+      WAF_IP_FEEDS: "${WAF_IP_FEEDS:-}"
+      WAF_HSTS_MAX_AGE: "${WAF_HSTS_MAX_AGE:-0}"
+      MODSEC_MODE: "${MODSEC_MODE:-enforce}"
+      MODSEC_CONFIG: /etc/spiderwall/modsecurity.conf
+      AVATAR_DIR: /srv/avatars
+      LEGACY_AVATAR_DIR: /srv/legacy-avatars
+      FRONTEND_URL: "${FRONTEND_URL:-http://${DASHBOARD_HOST:-spiderwall.test}}"
+      SMTP_ADDR: "${SMTP_ADDR:-}"
+      SMTP_USERNAME: "${SMTP_USERNAME:-}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+      SMTP_FROM: "${SMTP_FROM:-}"
+      GO_MODEL_EXPORT_DIR: /srv/go-models
+      GO_LEGACY_MODEL_EXPORT_DIR: /srv/legacy-go-models
+      MODEL_TRAINER_SCRIPT: /opt/trainer/train_model.py
+      MODEL_BASE_DATASET_DIR: /srv/base-datasets
+      DB_SSLMODE: disable
+
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: "${SPIDERWALL_DB_NAME:-waf_db2}"
+      DB_USER: postgres
+      DB_PASSWORD: password1234
+
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: password1234
+
+    volumes:
+      - trained_models:/srv/go-models
+      - go_models:/srv/legacy-go-models:ro
+      - ./data/training-datasets:/srv/base-datasets:ro
+      - ./data:/srv/policy-data:ro
+      - avatars:/srv/avatars
+      - ./data/legacy-avatars:/srv/legacy-avatars:ro
+    depends_on:
+      - postgres
+      - redis
+      - clamav
+    networks:
+      - spiderwall
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: waf_db2
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password1234
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    networks:
+      - spiderwall
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    command: redis-server --requirepass password1234
+    networks:
+      - spiderwall
+    restart: unless-stopped
+
+  clamav:
+    image: clamav/clamav:1.5_base
+    volumes:
+      - clamav_signatures:/var/lib/clamav
+    networks:
+      - spiderwall
+    restart: unless-stopped
+
+  vulnerable-site:
+    build:
+      context: ./vulnerable-test-site
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      PORT: 4000
+    networks:
+      - spiderwall
+    restart: unless-stopped
+
+networks:
+  spiderwall:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  go_models:
+  trained_models:
+  avatars:
+  clamav_signatures:
