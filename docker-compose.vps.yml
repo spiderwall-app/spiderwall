@@ -1,0 +1,9 @@
+services:
+  proxy:
+    ports:
+      - target: 8000
+        published: "${SPIDERWALL_ADMIN_PORT:-8000}"
+        host_ip: "${SPIDERWALL_ADMIN_BIND:-127.0.0.1}"
+        protocol: tcp
+    environment:
+      DASHBOARD_PORT: "8000"

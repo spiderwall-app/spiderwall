@@ -34,6 +34,26 @@ Configure an active domain with a reachable origin and send requests to Go on po
 - The proxy uses the connection's client IP by default. If you run a trusted proxy in front of Go, set `TRUSTED_PROXY_HOST` to its hostname and configure it to overwrite the client IP and protocol headers.
 - The gateway writes challenge sessions, successful challenge attempts, reputation, threat records, incidents, and request logs directly to the existing PostgreSQL tables. Dashboard pages read those records through Go. New request logs include a GeoIP country when the client address can be mapped. The legacy Node Redis log queue is outside this migration.
 
+## Install on a VPS without a dashboard domain
+
+On a Linux VPS with Docker Engine, Compose 2.24.4 or newer, and OpenSSL, clone this repository and run:
+
+```bash
+./install.sh
+```
+
+The installer generates deployment secrets in `.env.vps` and starts the `spiderwall-vps` Compose project. Run it again from the same directory to reuse the secrets and data. The website gateway uses port 80, and the separate dashboard listener defaults to port 8000 on the VPS loopback interface.
+
+On your computer, open an SSH tunnel to the VPS and visit `http://127.0.0.1:8000`:
+
+```bash
+ssh -N -L 8000:127.0.0.1:8000 YOUR_USER@YOUR_VPS_IP
+```
+
+To use a different dashboard port, set `SPIDERWALL_ADMIN_PORT` when you first run the installer. To access it directly over a private network or VPN, set `SPIDERWALL_ADMIN_BIND` to the VPS address on that network. The dashboard listener uses HTTP, so use the SSH tunnel or an encrypted private network for sign-in.
+
+Register your first dashboard account and promote that exact email using the [administrator setup in the developer guide](DEVELOPER_GUIDE.md#install-on-a-vps-without-a-dashboard-domain). Add each website under **Domains**, enter its origin URL, and point its existing DNS record to the VPS. Use the ACME overlay when you want HTTPS for those website hostnames.
+
 ## Terminal operations
 
 Run `./spiderwallctl help` from the Spiderwall directory to see available commands. The default mode uses the local demo Compose override. On a fresh host, run `./spiderwallctl pull`, `./spiderwallctl build`, and `./spiderwallctl up`. Once images are available, `up` starts them without rebuilding or pulling.

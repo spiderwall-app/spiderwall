@@ -178,6 +178,32 @@ For a direct Compose service origin, use `http://vulnerable-site:4000` in **Orig
 
 Publish the hostname’s A or AAAA record with Spiderwall’s public address at your DNS provider. Configure the application server’s URL under **Origin settings** in Spiderwall.
 
+## Install on a VPS without a dashboard domain
+
+After running `./install.sh`, register your account through the dashboard and open PostgreSQL using the installer’s project and environment:
+
+```bash
+sw() {
+  docker compose --project-name spiderwall-vps --env-file .env.vps \
+    -f docker-compose.yml -f docker-compose.production.yml -f docker-compose.vps.yml "$@"
+}
+sw exec postgres psql -U postgres -d waf_db2
+```
+
+```sql
+UPDATE users SET role = 'ADMIN' WHERE email = 'your-registered-email@example.com';
+```
+
+Sign out and back in. Use `sw ps` for service status, `sw logs --tail=100 proxy` for gateway logs, and `sw exec proxy curl -fsS http://127.0.0.1:9100/readyz` for readiness.
+
+To add HTTPS for the protected websites, first add each hostname to the dashboard and set its public DNS record to the VPS. Set `ACME_HOSTS` to the comma-separated list of website hostnames and `ACME_ACCEPT_TOS=yes` in `.env.vps` after reviewing the CA terms. You can set `HTTPS_REDIRECT_HOSTS` to the same list. Allow TCP ports 80 and 443, then add the ACME overlay after the VPS overlay:
+
+```bash
+sw -f docker-compose.acme.yml up -d --no-build
+```
+
+Use the ACME overlay on subsequent Compose updates for that deployment, or run `./install.sh --acme` to rebuild and update it. Keep the dashboard `FRONTEND_URL` set to its admin address.
+
 ## Deploy the dashboard to a cloud host
 
 Use the production Compose override on a host that can accept inbound web traffic. It serves the frontend and API on the same origin, disables the separate API listener, and places the vulnerable fixture behind an inactive demo profile. The Poppins fonts and Spiderwall logo are bundled with the frontend.

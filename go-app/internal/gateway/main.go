@@ -158,7 +158,12 @@ func Run() {
 		SMTPAddr: os.Getenv("SMTP_ADDR"), SMTPUsername: os.Getenv("SMTP_USERNAME"), SMTPPassword: os.Getenv("SMTP_PASSWORD"),
 		SMTPFrom: os.Getenv("SMTP_FROM"), FrontendURL: env("FRONTEND_URL", "http://"+env("DASHBOARD_HOST", "spiderwall.test")),
 	}).Wrap(http.NotFoundHandler())
-	handler := gateway(requestHost(env("DASHBOARD_HOST", "spiderwall.test")), a, dashboardFiles(env("DASHBOARD_DIR", "../frontend-service/dist")), dashboardAPI)
+	dashboard := dashboardFiles(env("DASHBOARD_DIR", "../frontend-service/dist"))
+	var handler http.Handler = a
+	dashboardPort := os.Getenv("DASHBOARD_PORT")
+	if dashboardPort == "" {
+		handler = gateway(requestHost(env("DASHBOARD_HOST", "spiderwall.test")), a, dashboard, dashboardAPI)
+	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	if retentionDays > 0 {
@@ -216,6 +221,9 @@ func Run() {
 	}
 	if port := os.Getenv("API_PORT"); port != "" {
 		servers = append(servers, newServer(port, dashboardAPI))
+	}
+	if dashboardPort != "" {
+		servers = append(servers, newServer(dashboardPort, dashboardHandler(dashboard, dashboardAPI)))
 	}
 	for _, server := range servers {
 		listener, err := net.Listen("tcp", server.Addr)

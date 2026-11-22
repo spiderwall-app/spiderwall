@@ -18,11 +18,18 @@ func requestHost(host string) string {
 }
 
 func gateway(dashboardHost string, protected, dashboard, api http.Handler) http.Handler {
+	admin := dashboardHandler(dashboard, api)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if requestHost(r.Host) != dashboardHost {
 			protected.ServeHTTP(w, r)
 			return
 		}
+		admin.ServeHTTP(w, r)
+	})
+}
+
+func dashboardHandler(dashboard, api http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
 		w.Header().Set("X-Frame-Options", "DENY")
