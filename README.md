@@ -1,7 +1,6 @@
 # Spiderwall
 
 [Developer guide and PostgreSQL restore instructions](DEVELOPER_GUIDE.md)  
-[BunkerWeb comparison, ACME, HTTP/3, and site security settings](BUNKERWEB_COMPARISON.md)
 [Local domain demo and cloud deployment](DEVELOPER_GUIDE.md#run-the-local-domain-demo)
 
 The Go service in `go-app/` receives HTTP traffic on port 80. It applies the WAF to protected domains, serves the built React dashboard, and serves the dashboard API and avatar uploads. The WAF calls Go functions directly for prediction, challenges, IP reputation, threat records, and incidents. Protected requests use PostgreSQL and Redis. PostgreSQL stores the existing domain, rule, and log data. Redis stores rate counters and challenge state.

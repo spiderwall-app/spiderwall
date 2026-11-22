@@ -1,7 +1,5 @@
 # Spiderwall developer guide
 
-[Gateway hardening settings, ACME, and HTTP/3 setup](BUNKERWEB_COMPARISON.md)
-
 Spiderwall runs the React dashboard, management API, and protected-domain reverse proxy in one Go process. PostgreSQL stores configuration and security records. Redis tracks request counters, temporary IP blocks, and challenge state. A private ClamAV service scans uploads when the domain policy requires it.
 
 ## Repository map
@@ -192,4 +190,4 @@ For direct HTTPS with automatic certificates, set `ACME_HOSTS` and `ACME_ACCEPT_
 docker compose -f docker-compose.yml -f docker-compose.production.yml -f docker-compose.acme.yml up -d --build --remove-orphans
 ```
 
-For a platform load balancer that terminates HTTPS, run the production overlay and set `TRUSTED_PROXY_HOST` to the load balancer's trusted hostname. Configure it to overwrite `X-Real-IP` and `X-Forwarded-Proto`. Apply HTTP-to-HTTPS redirects at the load balancer in that setup. See the [gateway settings](BUNKERWEB_COMPARISON.md) for certificates and HTTP/3.
+For a platform load balancer that terminates HTTPS, run the production overlay and set `TRUSTED_PROXY_HOST` to the load balancer's trusted hostname. Configure it to overwrite `X-Real-IP` and `X-Forwarded-Proto`. Apply HTTP-to-HTTPS redirects at the load balancer in that setup.
