@@ -1,7 +1,6 @@
 # Spiderwall
 
-[Developer guide and PostgreSQL restore instructions](DEVELOPER_GUIDE.md)  
-[Local domain demo and cloud deployment](DEVELOPER_GUIDE.md#run-the-local-domain-demo)
+[Developer guide](DEVELOPER_GUIDE.md) · [Restore a PostgreSQL backup](DEVELOPER_GUIDE.md#restore-the-postgresql-dump-into-compose) · [Cloud deployment](DEVELOPER_GUIDE.md#deploy-the-dashboard-to-a-cloud-host)
 
 The Go service in `go-app/` receives HTTP traffic on port 80. It applies the WAF to protected domains, serves the built React dashboard, and serves the dashboard API and avatar uploads. The WAF calls Go functions directly for prediction, challenges, IP reputation, threat records, and incidents. Protected requests use PostgreSQL and Redis. PostgreSQL stores the existing domain, rule, and log data. Redis stores rate counters and challenge state.
 
@@ -17,24 +16,22 @@ The Spiderwall dashboard shows a protected domain, its request log, and decision
 
 [Download the MP4 walkthrough](docs/media/request-walkthrough.mp4) · [Run the local demo](DEVELOPER_GUIDE.md#run-the-local-domain-demo)
 
-## Run the copied stack
+## Run the local demo
 
-Run these commands from this directory. Stop any other copy of Spiderwall first if it uses the same host ports. Put `JWT_SECRET_KEY=<random secret>` in a private `.env` file. If you already have a deployment key, keep its value to preserve existing sessions.
-
-```sh
-docker compose up -d --build --remove-orphans
-```
-
-PostgreSQL applies `infrastructure/postgres/schema.sql` automatically when it initializes a new Compose data volume. On an existing volume, PostgreSQL uses the database already there. If you have a local PostgreSQL archive named `waf_db2.dump`, you can restore it into a separate, empty database. The repository includes the schema for a fresh demo.
+Run these commands from the repository root on a local development machine with Docker Engine and Docker Compose 2.24.4 or newer. In your private `.env` file, set `JWT_SECRET_KEY` to a value generated with `openssl rand -hex 32`. Keep your existing key if you already have one. Port 80 must be available.
 
 ```sh
-docker compose exec -T postgres createdb -U postgres spiderwall_demo
-docker compose exec -T postgres pg_restore -U postgres -d spiderwall_demo --no-owner --no-privileges --exit-on-error --single-transaction < waf_db2.dump
-SPIDERWALL_DB_NAME=spiderwall_demo docker compose up -d proxy
-# Persist SPIDERWALL_DB_NAME in .env for future starts.
+docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d --build
 ```
 
-Configure an active domain with a reachable origin and send requests to Go on port 80 using that domain. The dashboard defaults to `http://spiderwall.test`. Point the dashboard hostname at the Docker host, or set `DASHBOARD_HOST` before starting Compose. Port 8000 also serves the Go API. The test fixture is available directly at `http://127.0.0.1:4000` on the Docker host. To exercise the firewall, open the fixture through its registered protected hostname on port 80. Submit its form from that same hostname. The fixture’s `/test` route accepts POST.
+If the images are already built, run `./spiderwallctl up` to start the demo without rebuilding or pulling. To use a different host port, set `SPIDERWALL_DEMO_PORT` in `.env` and include the port in both browser URLs.
+
+1. Add `127.0.0.1 spiderwall.test app.test` to your machine’s hosts file.
+2. Open `http://spiderwall.test`, register an account, and sign in. For administrator features, follow the [fresh database setup](DEVELOPER_GUIDE.md#fresh-database-without-the-dump).
+3. In **Domains**, add and activate `app.test` with origin `http://vulnerable-site:4000`. The demo override allows access to this internal service and keeps its port inside Docker.
+4. Open `http://app.test` and submit the form with ordinary input. In the dashboard, open the domain’s **Request logs** to see the request outcome and decision trace.
+
+PostgreSQL initializes a fresh volume from the included schema. If you have a local backup, [restore it into a separate database](DEVELOPER_GUIDE.md#restore-the-postgresql-dump-into-compose). The vulnerable test site is intended for local development.
 
 ## Go proxy behavior
 
@@ -100,11 +97,11 @@ Choose **Block**, **Challenge**, or **Continue with standard protection**. A cus
 The Go proxy serves `/livez`, `/readyz`, and Prometheus-format `/metrics` on the private monitoring listener. Compose defaults to `MONITOR_ADDR=127.0.0.1:9100` inside the proxy container. The production health check uses readiness, which verifies the PostgreSQL schema, Redis connectivity, and ClamAV when configured.
 
 ```sh
-docker compose exec proxy curl -fsS http://127.0.0.1:9100/readyz
-docker compose exec proxy curl -fsS http://127.0.0.1:9100/metrics
+./spiderwallctl ready
+./spiderwallctl metrics
 ```
 
-For a scraper on the private Docker network, set `MONITOR_ADDR=0.0.0.0:9100` and scrape `proxy:9100`. Keep the monitoring listener private. When using Compose overrides, use the same overrides for these commands.
+The commands above use demo mode by default. For other deployments, use the matching CLI mode or the Compose files and project name used to start the stack. For a scraper on the private Docker network, set `MONITOR_ADDR=0.0.0.0:9100` and scrape `proxy:9100`. Keep the monitoring listener private.
 
 `WAF_MAX_IN_FLIGHT` defaults to 256 protected requests per gateway process. Over-limit requests receive HTTP 503 with `Retry-After: 1` before the domain lookup. Set it to 0 to disable the gateway-wide limit. The existing per-IP limit still applies. Monitoring and dashboard traffic use separate handlers. The metrics include protected-request status classes, latency histograms, in-flight requests, overload rejections, dependency-stage timings, and PostgreSQL pool waits.
 
