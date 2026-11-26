@@ -5,6 +5,30 @@
 
 The Go service in `go-app/` receives HTTP traffic on port 80. It applies the WAF to protected domains, serves the built React dashboard, and serves the dashboard API and avatar uploads. The WAF calls Go functions directly for prediction, challenges, IP reputation, threat records, and incidents. Protected requests use PostgreSQL and Redis. PostgreSQL stores the existing domain, rule, and log data. Redis stores rate counters and challenge state.
 
+## How Spiderwall works
+
+```mermaid
+flowchart LR
+    Client["Browser or API client"] --> Gateway["Spiderwall Go gateway"]
+    Gateway --> Checks["Site policy, ModSecurity + OWASP CRS, and risk checks"]
+    Checks -->|Allow| Origin["Origin application"]
+    Origin -->|Response| Gateway
+    Checks -->|Challenge or block| Client
+    Gateway -->|Response| Client
+    Gateway <-->|Policies and decision traces| Postgres[("PostgreSQL")]
+    Gateway <-->|Counters and challenge state| Redis[("Redis")]
+    Gateway -->|Scan uploads when configured| ClamAV["ClamAV"]
+    Dashboard["Operator dashboard"] -->|Configuration and logs| Gateway
+```
+
+### 16-second walkthrough
+
+This illustrated walkthrough follows a request through policy checks, forwarding, and the operator’s decision trace.
+
+![Animated walkthrough of the browser request, gateway checks, origin forwarding, and dashboard decision trace](docs/media/request-walkthrough.gif)
+
+[Download the MP4 walkthrough](docs/media/request-walkthrough.mp4) · [Run the local demo](DEVELOPER_GUIDE.md#run-the-local-domain-demo)
+
 ## Run the copied stack
 
 Run these commands from this directory. Stop any other copy of Spiderwall first if it uses the same host ports. Put `JWT_SECRET_KEY=<random secret>` in a private `.env` file. If you already have a deployment key, keep its value to preserve existing sessions.
