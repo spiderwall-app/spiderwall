@@ -7,25 +7,13 @@ The Go service in `go-app/` receives HTTP traffic on port 80. It applies the WAF
 
 ## How Spiderwall works
 
-```mermaid
-flowchart LR
-    Client["Browser or API client"] --> Gateway["Spiderwall Go gateway"]
-    Gateway --> Checks["Site policy, ModSecurity + OWASP CRS, and risk checks"]
-    Checks -->|Allow| Origin["Origin application"]
-    Origin -->|Response| Gateway
-    Checks -->|Challenge or block| Client
-    Gateway -->|Response| Client
-    Gateway <-->|Policies and decision traces| Postgres[("PostgreSQL")]
-    Gateway <-->|Counters and challenge state| Redis[("Redis")]
-    Gateway -->|Scan uploads when configured| ClamAV["ClamAV"]
-    Dashboard["Operator dashboard"] -->|Configuration and logs| Gateway
-```
+![Spiderwall architecture showing incoming browser and API traffic, firewall checks, request outcomes, and supporting services](docs/media/spiderwall-overview.svg)
 
-### 16-second walkthrough
+### 20-second dashboard walkthrough
 
-This illustrated walkthrough follows a request through policy checks, forwarding, and the operator’s decision trace.
+The Spiderwall dashboard shows a protected domain, its request log, and decision traces for an allowed POST and a request blocked by a per-domain rule. The walkthrough uses sample data.
 
-![Animated walkthrough of the browser request, gateway checks, origin forwarding, and dashboard decision trace](docs/media/request-walkthrough.gif)
+![Spiderwall dashboard walkthrough showing a protected domain, an allowed request, and a blocked request](docs/media/request-walkthrough.gif)
 
 [Download the MP4 walkthrough](docs/media/request-walkthrough.mp4) · [Run the local demo](DEVELOPER_GUIDE.md#run-the-local-domain-demo)
 

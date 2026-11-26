@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 708" role="img" aria-labelledby="title desc">
+  <title id="title">Spiderwall architecture</title>
+  <desc id="desc">Browser and API traffic enters a Go firewall that applies per-site rules and ModSecurity. It forwards allowed requests to the origin, challenges clients, or blocks requests. The dashboard configures policies and shows decision traces. PostgreSQL, Redis, and ClamAV support the gateway.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#211821"/><stop offset="1" stop-color="#10151f"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#cabece" opacity=".12"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#919caf" d="M0 0 10 5 0 10Z"/></marker>
+    <marker id="allow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#72dfb6" d="M0 0 10 5 0 10Z"/></marker>
+    <marker id="challenge" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#ffcf7a" d="M0 0 10 5 0 10Z"/></marker>
+    <marker id="block" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#ff858d" d="M0 0 10 5 0 10Z"/></marker>
+    <style>
+      text{font-family:system-ui,Segoe UI,sans-serif;fill:#f8f2f7}
+      .section{font-size:17px;font-weight:700;letter-spacing:2px;fill:#cbbcc9}
+      .heading{font-size:24px;font-weight:700}
+      .body{font-size:17px;fill:#d2c6d3}
+      .card{fill:#211f2b;stroke:#594657;stroke-width:1.5}
+      .connector{fill:none;stroke:#919caf;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="708" rx="25" fill="url(#bg)"/>
+  <rect width="1200" height="708" rx="25" fill="url(#grid)"/>
+  <path d="M49 45v70" stroke="#ed3546" stroke-width="6" stroke-linecap="round"/>
+  <text x="70" y="87" font-size="49" font-weight="750">Spiderwall</text>
+  <text x="72" y="117" class="body">Self-hosted web application firewall</text>
+
+  <text x="48" y="177" class="section">INCOMING TRAFFIC</text>
+  <text x="906" y="177" class="section">REQUEST OUTCOMES</text>
+  <path class="connector" d="M289 248H321Q335 248 335 262V277Q335 292 350 292H366"/>
+  <path class="connector" d="M289 354H321Q335 354 335 340V326Q335 311 350 311H366"/>
+  <path d="M834 250h63" fill="none" stroke="#72dfb6" stroke-width="2.5" marker-end="url(#allow)"/>
+  <path d="M834 328h63" fill="none" stroke="#ffcf7a" stroke-width="2.5" marker-end="url(#challenge)"/>
+  <path d="M834 406h63" fill="none" stroke="#ff858d" stroke-width="2.5" marker-end="url(#block)"/>
+
+  <rect class="card" x="48" y="209" width="241" height="78" rx="13"/>
+  <rect class="card" x="48" y="315" width="241" height="78" rx="13"/>
+  <path d="M67 234h26v18H67zM73 258h14M80 252v6" fill="none" stroke="#ff858d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m75 347-8 8 8 8m10-16 8 8-8 8" fill="none" stroke="#ff858d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="107" y="256" class="heading">Browsers</text>
+  <text x="107" y="362" class="heading">API clients</text>
+
+  <rect x="367" y="153" width="467" height="323" rx="19" fill="#2a202d" stroke="#e85969" stroke-width="2"/>
+  <path d="M417 179l17 6v12c0 10-7 15-17 20-10-5-17-10-17-20v-12z" fill="#572d3a" stroke="#ff858d" stroke-width="2"/>
+  <path d="m410 197 5 5 9-11" fill="none" stroke="#ffb1b6" stroke-width="2" stroke-linecap="round"/>
+  <text x="450" y="206" font-size="30" font-weight="750">Spiderwall Go gateway</text>
+  <path d="M397 226h407" stroke="#664554"/>
+  <g class="heading" font-size="22">
+    <text x="400" y="263">Per-site policy</text>
+    <text x="400" y="333">ModSecurity + OWASP CRS</text>
+    <text x="400" y="403">Request risk checks</text>
+  </g>
+  <g class="body">
+    <text x="400" y="287">Domain routing, IP rules, and rate limits</text>
+    <text x="400" y="357">Rule-based request and response inspection</text>
+    <text x="400" y="427">Scoring and optional XGBoost evaluation</text>
+  </g>
+
+  <rect x="906" y="215" width="246" height="68" rx="13" fill="#19352e" stroke="#3c8a73"/>
+  <rect x="906" y="293" width="246" height="68" rx="13" fill="#382d21" stroke="#9c7646"/>
+  <rect x="906" y="371" width="246" height="68" rx="13" fill="#3d2430" stroke="#9e4d61"/>
+  <text x="925" y="243" class="heading" style="fill:#86e8c4">Allow</text>
+  <text x="925" y="265" class="body">Forward to the origin</text>
+  <text x="925" y="321" class="heading" style="fill:#ffcf7a">Challenge</text>
+  <text x="925" y="343" class="body">Ask the client to verify</text>
+  <text x="925" y="399" class="heading" style="fill:#ff9ba2">Block</text>
+  <text x="925" y="421" class="body">Reject the request</text>
+
+  <path d="M600 476v31M180 507h840M180 507v47m280-47v47m280-47v47m280-47v47" fill="none" stroke="#919caf" stroke-width="2"/>
+  <circle cx="600" cy="507" r="4" fill="#ff858d"/>
+  <g>
+    <rect class="card" x="48" y="554" width="264" height="102" rx="13"/>
+    <rect class="card" x="328" y="554" width="264" height="102" rx="13"/>
+    <rect class="card" x="608" y="554" width="264" height="102" rx="13"/>
+    <rect class="card" x="888" y="554" width="264" height="102" rx="13"/>
+    <text x="67" y="590" class="heading">Dashboard</text>
+    <text x="67" y="620" class="body">Policies and decision traces</text>
+    <text x="347" y="590" class="heading">PostgreSQL</text>
+    <text x="347" y="620" class="body">Configuration and logs</text>
+    <text x="627" y="590" class="heading">Redis</text>
+    <text x="627" y="620" class="body">Counters and challenge state</text>
+    <text x="907" y="590" class="heading">ClamAV</text>
+    <text x="907" y="620" class="body">Upload scans when enabled</text>
+  </g>
+</svg>
