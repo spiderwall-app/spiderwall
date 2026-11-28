@@ -145,6 +145,7 @@ mt-1
               onClick={() =>
                 exportCsv(paginated, [
                   "ip",
+                  "country",
                   "method",
                   "url",
                   "status_code",
@@ -218,6 +219,12 @@ border
                   render: (row: any) => (
                     <span className="font-medium">{row.ip}</span>
                   ),
+                },
+
+                {
+                  key: "country",
+                  title: "Country",
+                  render: (row) => row.country?.trim() || "Unknown",
                 },
 
                 {

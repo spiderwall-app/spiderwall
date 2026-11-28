@@ -34,10 +34,9 @@ Spiderwall runs the React dashboard, management API, and protected-domain revers
 
 Use Docker with the Compose plugin and an account authorized to access the Docker daemon. Port 80, port 8000, and local port 4000 must be available. The build needs access to package registries and the DB-IP snapshot download. ClamAV downloads its signatures on first startup and can take time to become ready.
 
-Run commands from the copied project.
+From the root of your Spiderwall checkout, run:
 
 ```bash
-cd /home/hanzala/Projects/final-project/spiderwall
 docker compose version
 docker info
 ```

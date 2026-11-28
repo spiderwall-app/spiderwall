@@ -121,7 +121,7 @@ text-slate-500
 
           <Item
             label="Country"
-            value={`${log.country ?? "-"} ${log.city ?? ""}`}
+            value={[log.country?.trim(), log.city?.trim()].filter(Boolean).join(", ") || "Unknown"}
           />
         </Grid>
       </Card>

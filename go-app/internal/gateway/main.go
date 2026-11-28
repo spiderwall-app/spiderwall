@@ -571,6 +571,7 @@ func (a *app) ServeHTTP(out http.ResponseWriter, r *http.Request) {
 	if requestBody != nil {
 		replayRequestBody(r, requestBody)
 	}
+	failureStage := "dial_or_request"
 	proxy := &httputil.ReverseProxy{
 		Transport: measuredOrigin{a.origin, &a.metrics.origin},
 		Rewrite: func(p *httputil.ProxyRequest) {
@@ -596,10 +597,12 @@ func (a *app) ServeHTTP(out http.ResponseWriter, r *http.Request) {
 			defer modsecTx.Close()
 			body, err := modSecurityResponseBody(resp)
 			if err != nil {
+				failureStage = "read_origin_response"
 				return err
 			}
 			verdict, err := modsecTx.Response(resp, body)
 			if err != nil {
+				failureStage = "inspect_origin_response"
 				trace.add("modsecurity_response", "error", "")
 				return err
 			}
@@ -617,10 +620,16 @@ func (a *app) ServeHTTP(out http.ResponseWriter, r *http.Request) {
 				jsonResponse(w, blocked.status, map[string]any{"blocked": true, "reason": "MODSECURITY_RESPONSE"})
 				return
 			}
-			result = decision{"error", "BAD_GATEWAY", result.score}
-			trace.add("origin", "error", "BAD_GATEWAY")
-			log.Printf("origin connection failed: %v", err)
-			jsonResponse(w, 502, map[string]string{"error": "Bad Gateway"})
+			status, reason := http.StatusBadGateway, "BAD_GATEWAY"
+			var timeout net.Error
+			if errors.As(err, &timeout) && timeout.Timeout() {
+				status, reason = http.StatusGatewayTimeout, "ORIGIN_TIMEOUT"
+			}
+			result = decision{"error", reason, result.score}
+			trace.add("origin", "error", reason)
+			log.Printf("origin proxy failed domain=%d host=%s upstream=%s phase=%s status=%d: %v",
+				d.ID, host, target.Host, failureStage, status, err)
+			jsonResponse(w, status, map[string]string{"error": http.StatusText(status)})
 		},
 	}
 	proxy.ServeHTTP(w, r)
